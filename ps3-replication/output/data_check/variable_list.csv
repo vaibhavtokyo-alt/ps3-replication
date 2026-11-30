@@ -1,0 +1,122 @@
+"variable","label","type","missing"
+"period","","character",0
+"wh_match_id","","numeric",0
+"hometeam_id","(firstnm) hometeam_id","numeric",0
+"awayteam_id","(firstnm) awayteam_id","numeric",0
+"homegoal_regular","(sum) homegoal_regular","numeric",0
+"awaygoal_regular","(sum) awaygoal_regular","numeric",0
+"homegoal_extra","(sum) homegoal_extra","numeric",0
+"awaygoal_extra","(sum) awaygoal_extra","numeric",0
+"home_yellow","(sum) home_yellow","numeric",0
+"away_yellow","(sum) away_yellow","numeric",0
+"home_secondyellow","(sum) home_secondyellow","numeric",0
+"away_secondyellow","(sum) away_secondyellow","numeric",0
+"home_red","(sum) home_red","numeric",0
+"away_red","(sum) away_red","numeric",0
+"subs","Subs","numeric",0
+"home_fouls","(sum) home_fouls","numeric",0
+"away_fouls","(sum) away_fouls","numeric",0
+"home_avg_dist_extrapass","(mean) home_extra_passendx","numeric",477
+"away_avg_dist_extrapass","(mean) away_extra_passendx","numeric",500
+"timeoff","Wasted time","numeric",0
+"leagueseason","(firstnm) leagueseason","character",0
+"longest_timeoff","(max) timediff","numeric",0
+"nr_events","(sum) nr","numeric",0
+"url","","character",0
+"extratime_sec","Extra secs","numeric",0
+"extratime_min","","numeric",0
+"timeoff_min","","numeric",0
+"goaldiff_before_extra","","numeric",0
+"goaldiff_90","Home-away goal difference at 90:00","character",0
+"hometeam_name","","character",0
+"awayteam_name","","character",0
+"home_goals_ht","","numeric",0
+"away_goals_ht","","numeric",0
+"home_goals_ft","","numeric",0
+"away_goals_ft","","numeric",0
+"attendance","Attendance (1000)","numeric",0
+"venuename","","character",0
+"referee_officialid","","numeric",0
+"datetime","","character",0
+"url_season","","character",0
+"hometeam_rank","Home rank","numeric",0
+"awayteam_rank","","numeric",0
+"home_elo","Elo","numeric",0
+"away_elo","Elo","numeric",0
+"round","Round","numeric",0
+"home_value","Home value","numeric",0
+"away_value","Away value","numeric",0
+"stadium_location","Stadium location","character",0
+"capacity","Stadium capacity","numeric",0
+"dummy_stadium_close","close","numeric",0
+"dummy_stadium_gap","gap","numeric",0
+"dummy_stadium_track","track","numeric",0
+"referee_name","","character",0
+"referee_dob","referee_dob","character",0
+"referee_age","referee_age","numeric",17
+"referee_birth","referee_birth","character",0
+"referee_citizenship","referee_citizenship","character",0
+"referee_second_citizenship","Referee second citizenship","character",0
+"referee_domestic","appearences_league","numeric",15
+"cl","Champions League","numeric",15
+"el","UEFA Cup / Europea League","numeric",15
+"referee_ConferenceLeague","Conference League","numeric",15
+"referee_ClubWorldCup","Club World Cup","numeric",15
+"referee_EuropeanSupercup","European Supercup","numeric",15
+"eu","","numeric",15
+"referee_exp_domestic_season","","numeric",15
+"referee_exp_domestic_games_s2","","numeric",2131
+"referee_exp_domestic_games_s3","","numeric",3644
+"cl_dummy","","numeric",15
+"referee_exp_cl_games_s2","","numeric",2131
+"referee_exp_cl_games_s3","","numeric",3644
+"referee_exp_cl_season_s2","","numeric",2131
+"referee_exp_cl_season_s3","","numeric",3644
+"el_dummy","","numeric",15
+"referee_exp_el_games_s2","","numeric",2131
+"referee_exp_el_games_s3","","numeric",3644
+"referee_exp_el_season_s2","","numeric",2131
+"referee_exp_el_season_s3","","numeric",3644
+"eu_dummy","","numeric",15
+"referee_exp_eu_games_s2","","numeric",2131
+"referee_exp_eu_games_s3","","numeric",3644
+"referee_exp_eu_season_s2","","numeric",2131
+"referee_exp_eu_season_s3","","numeric",3644
+"league","","character",0
+"season","","character",0
+"ses","","numeric",0
+"leaguecode","1","haven_labelled",0
+"seasoncode","1","haven_labelled",0
+"VAR","","numeric",0
+"goaldiff_final","","numeric",0
+"goaldiff","Home-away goal difference at the end","character",0
+"cards","Cards","numeric",0
+"yellow","Yellow","numeric",0
+"red","Red","numeric",0
+"fouls","Fouls","numeric",0
+"goals","Goals","numeric",0
+"extra_pass_dist_losing","Losing offensiveness","numeric",11104
+"extra_time_goals","ET goals","numeric",0
+"homelose_90","Home lose","numeric",11097
+"date","","Date",0
+"year","","numeric",0
+"month","","numeric",0
+"before_covid","","numeric",0
+"attendance_ratio","Attendance/Capacity (\%)","numeric",1278
+"closed","Closed","numeric",0
+"restricted","Restricted","numeric",0
+"covid","Covid","numeric",0
+"home_bigteam","","numeric",0
+"away_bigteam","","numeric",0
+"home_favorite_bigteams","Home fav","numeric",0
+"away_favorite_bigteams","Away fav","numeric",0
+"elodiff","","numeric",11097
+"valuediff","","numeric",11097
+"home_favorite_elodiff","Home fav","numeric",11097
+"away_favorite_elodiff","Away fav","numeric",11097
+"home_favorite_valuediff","Home fav","numeric",11097
+"away_favorite_valuediff","Away fav","numeric",11097
+"hometeam_rank_bigteam","Home team Top 6","numeric",0
+"awayteam_rank_bigteam","","numeric",0
+"rankdiff","Home-away rank difference","numeric",0
+"rank_bigdiff","Home-away rank difference $\leq$ -10","numeric",0
