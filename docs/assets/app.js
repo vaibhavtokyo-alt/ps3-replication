@@ -650,7 +650,7 @@
         ["Change per league place lower in the table", -0.75, 0.27, "Each place further down the table means about 0.75 seconds less."],
         ["Additional time if the home team is 10+ places above its opponent", 17.35, 5.74, "The bias is largest when a much stronger team is at home."]
       ], note: "Each row of the last three is from a separate regression. All include match controls, league and home-team fixed effects." },
-    { tab: "How the game predicts", caption: "Our own estimate behind the game (not in the paper)",
+    { tab: "How the game predicts", caption: "Our own estimate behind the game (an extra extension, not in the paper or our PS3 report)",
       rows: [
         ["Extra time for a losing home team (Premier League, mid-table teams, established domestic referee, average crowd)", K2.homelose_90, S2.homelose_90, "Starting point of the game's prediction."],
         ["Per place higher the home team finished", -K2.hl_home, S2.hl_home, "Better home teams get more, as in the paper."],
@@ -664,7 +664,7 @@
         ["Champions League referee", P.elite.b, P.elite.se, "No clear difference: top referees show the same bias."],
         ["Empty stadium", K2.hl_closed, S2.hl_closed, "No difference, as in the paper."],
         ["Per 10,000 more fans in the stands", K2.hl_att, S2.hl_att, "Bigger crowds go with more extra time. Our own extension: bigger crowds also mean bigger clubs, so read it as a link, not proof that noise sways the referee."]
-      ], note: "One regression on " + D.n_model2.toLocaleString("en") + " matches with the paper's controls and home-team fixed effects; standard errors clustered by home team. Team positions are measured from mid-table (10.5th). Referee profiles use the referee's top-flight seasons and European appointments. The data contains domestic league matches only." }
+      ], note: "A separate extension built for this website: it is not part of the paper or of our Problem Set 3 replication report. One regression on " + D.n_model2.toLocaleString("en") + " matches with the paper's controls and home-team fixed effects; standard errors clustered by home team. Team positions are measured from mid-table (10.5th). Referee profiles use the referee's top-flight seasons and European appointments. The data contains domestic league matches only." }
   ];
   var tabBox = $("tableTabs"), current = 0;
   TABLES.forEach(function (t, i) {
