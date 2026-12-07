@@ -8,13 +8,13 @@ Interactive website for Békés, Borza & Fleck (2024), "Favoritism under multipl
   - `docs/assets/style.css`: layout and design
   - `docs/assets/app.js`: the stoppage-time game, the chart, the results table
   - `docs/data/site_data.js`: all numbers shown on the site (generated, do not edit by hand)
-- **Data script:** `website_code/prepare_site_data.py` rebuilds `docs/data/site_data.js` from `ps3-replication/data/for_analysis.dta`.
+- **Data script:** `ps4-website-code/prepare_site_data.py` rebuilds `docs/data/site_data.js` from `ps3-replication/data/for_analysis.dta`.
 
 ## Rebuild the numbers
 
 ```
 pip install pandas numpy
-python website_code/prepare_site_data.py
+python ps4-website-code/prepare_site_data.py
 ```
 
 ## Pages

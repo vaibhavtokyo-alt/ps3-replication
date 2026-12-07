@@ -15,11 +15,11 @@ Part 2 (the game model, our own extension, not in the paper):
     stoppage minutes and both teams' positions), for home and away sides;
   - typical stoppage time per league and season when the home team leads;
   - clubs and final positions per league and season.
-Run from the repository root:  python website_code/prepare_site_data.py
+Run from the repository root:  python ps4-website-code/prepare_site_data.py
 Requires: pandas, numpy.
 """
 import pandas as pd, numpy as np
-# Run from the repository root:  python website_code/prepare_site_data.py
+# Run from the repository root:  python ps4-website-code/prepare_site_data.py
 import os
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 df=pd.read_stata(os.path.join(ROOT,'ps3-replication','data','for_analysis.dta'))
