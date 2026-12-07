@@ -636,12 +636,13 @@
         ["Holding match events, league and club constant", 13.41, 1.65, "The paper's main result: about 13 seconds more for a losing home team."],
         ["Also comparing the same referee with himself", 13.40, 1.62, "Adding referee fixed effects changes nothing, so it is not a few biased referees."]
       ], note: "6,667 matches (6,646 with referee fixed effects). Standard errors clustered by home team." },
-    { tab: "Does the crowd matter?", caption: "Home bias with and without fans (paper, Table 1)",
+    { tab: "Does the crowd matter?", caption: "Home bias with and without fans (paper, Table 1, columns 4 and 3)",
       rows: [
-        ["Extra time for a losing home team", 13.70, 1.61, "The usual bias, estimated together with the stadium effect."],
-        ["Change when the stadium is empty", -0.99, 5.08, "Close to zero and not significant: the bias stays when the crowd is gone."],
-        ["Change in COVID seasons (closed or partly open)", -2.41, 5.19, "Same conclusion with a broader definition of the COVID period."]
-      ], note: "The second and third rows come from two separate regressions; in each, every control is allowed to work differently in COVID matches." },
+        ["Extra time for a losing home team, with fans in the stadium", 13.70, 1.61, "Column 4. Not the same as 13.41: once the empty-stadium row is added, this row only measures matches with fans."],
+        ["Change when the stadium is empty", -0.99, 5.08, "Column 4. Close to zero and not significant: the bias stays when the crowd is gone."],
+        ["Extra time for a losing home team, outside the COVID seasons", 13.81, 1.60, "Column 3. A second regression that uses the whole COVID period instead of only empty stadiums."],
+        ["Change in COVID seasons (closed or partly open)", -2.41, 5.19, "Column 3. Same conclusion with this broader definition of the COVID period."]
+      ], note: "Rows 1–2 and rows 3–4 come from two separate regressions; in each, every control is allowed to work differently in COVID matches. 6,667 matches." },
     { tab: "Do big clubs get more?", caption: "Home bias by the home team's status (paper, Table 2)",
       rows: [
         ["Extra time for a losing home team outside the top six", 10.86, 1.74, "The bias for an ordinary club."],
