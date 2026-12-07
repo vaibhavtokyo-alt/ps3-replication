@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fergie Time: do referees give home teams extra time?</title>
+<meta name="description" content="An interactive look at Békés, Borza & Fleck (2024): referees add more stoppage time when the home team is losing, especially for big clubs.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<nav class="topnav" aria-label="Site">
+  <div class="topnav-inner">
+    <a class="brand" href="#home">Fergie Time</a>
+    <ul class="navtabs">
+      <li><a href="#home" data-page="home">Home</a></li>
+      <li><a href="#game" data-page="game">Play the game</a></li>
+      <li><a href="#results" data-page="results">Results</a></li>
+      <li><a href="#sources" data-page="sources">Sources</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="page" id="page-home">
+<header class="hero">
+  <div class="hero-inner">
+    <h1 class="title">Fergie Time</h1>
+    <p class="lede">Do referees quietly give the home team more stoppage time when it is losing? A study of ten seasons of European football by Békés, Borza and Fleck (2024), explained in plain words.</p>
+  </div>
+</header>
+<main class="home">
+  <section class="block">
+    <h2>The question</h2>
+    <p>At the end of every match, the referee alone decides how much stoppage time to add. It should depend only on time lost during the game: substitutions, injuries, cards, goal celebrations, VAR checks. The authors ask whether it also depends on <em>who is losing</em>. If the home team is a goal behind, does the referee let the game run a little longer to give it one more chance?</p>
+    <p>And if referees do favour the home side, where does the pressure come from: the fans in the stands, or the home club itself?</p>
+  </section>
+
+  <section class="block">
+    <h2>The data</h2>
+    <p>Every league match in England, France, Germany, Italy and Spain from 2011/12 to 2020/21: about 18,000 matches, with minute-by-minute event data. The authors keep only the close games, where one goal separates the teams at 90:00. That leaves 6,667 matches. In some of them the home team is one goal behind, in the others it is one goal ahead.</p>
+  </section>
+
+  <section class="block">
+    <h2>How they test it</h2>
+    <p>They compare stoppage time in the two kinds of close game: home team losing by one versus home team winning by one. In a regression they hold constant everything that normally adds time (substitutions, cards, fouls, goals, VAR, time lost when the ball is out of play) and compare each home club only with itself, using home-team fixed effects.</p>
+    <p>To separate the crowd from the club, they use COVID-19. For months the same clubs played in empty stadiums. If the fans cause the bias, it should vanish when the fans are gone.</p>
+  </section>
+
+  <section class="block">
+    <h2>What they find</h2>
+    <dl class="findings">
+      <div><dt>+13 s</dt><dd><strong>Losing home teams get more time.</strong> When the home team is a goal behind, referees add about 13 seconds more stoppage time, about 5% of the usual amount.</dd></div>
+      <div><dt>+23 s</dt><dd><strong>Big clubs get the most.</strong> For home teams in the top six of the table the extra time is roughly twice as large.</dd></div>
+      <div><dt>≈ 0 s</dt><dd><strong>Empty stadiums change nothing.</strong> Without fans the bias does not shrink in a way the data can detect, so the crowd is not the main reason.</dd></div>
+    </dl>
+    <p>The authors conclude that the pressure comes mostly from powerful host clubs, not from the noise of the fans. Thirteen seconds sounds small, but in the last minutes of a match every second is a chance to score.</p>
+  </section>
+
+  <a class="cta" href="#game">
+    <span class="cta-text"><span class="cta-title">Play the game</span><span class="cta-sub">Pick a real match, the referee and the crowd, then play the stoppage time and see your chance to equalize.</span></span>
+    <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </a>
+</main>
+</div>
+
+<div class="page" id="page-game" hidden>
+
+<header class="match" id="top">
+  <div class="match-inner">
+    <h2 class="game-title">Play the stoppage time</h2>
+    <p class="lede">It's 90:00 and one goal separates the teams. Does the referee add a little extra time when the home team is the one behind? Set up a real match and play the stoppage time.</p>
+  </div>
+
+  <div class="sb-wrap" id="sbWrap">
+    <div class="scoreboard" aria-live="polite">
+      <div class="sb-team sb-home">
+        <span class="sb-badge" id="sbHomeBadge" aria-hidden="true"></span>
+        <span class="sb-name" id="sbHome">Home</span>
+        <span class="sb-goals" id="sbHomeGoals">0</span>
+      </div>
+      <div class="sb-clock" id="sbClock">90:00</div>
+      <div class="sb-team sb-away">
+        <span class="sb-goals" id="sbAwayGoals">1</span>
+        <span class="sb-name" id="sbAway">Away</span>
+        <span class="sb-badge" id="sbAwayBadge" aria-hidden="true"></span>
+      </div>
+      <div class="board" id="board" aria-hidden="true">
+        <span class="board-plus">+</span><span class="board-digits" id="boardDigits">0:00</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="match-inner">
+    <nav class="steps" aria-label="Match setup">
+      <ol id="stepList"></ol>
+    </nav>
+
+    <section class="stage" id="stage" aria-live="polite">
+      <div class="step" data-step="0">
+        <h2 class="step-title">Pick a country</h2>
+        <p class="step-help">Scroll the wheel or use the arrow keys.</p>
+        <div class="wheel-row"><div class="wheel" id="wCountry"></div></div>
+      </div>
+
+      <div class="step" data-step="1" hidden>
+        <h2 class="step-title">Pick a season</h2>
+        <p class="step-help">Each season uses the clubs and final league table of that year.</p>
+        <div class="wheel-row"><div class="wheel" id="wSeason"></div></div>
+      </div>
+
+      <div class="step" data-step="2" hidden>
+        <h2 class="step-title">Pick the two sides</h2>
+        <p class="step-help">The number is where each club really finished that season. A strong home side against a weak visitor gets the most extra time.</p>
+        <div class="score-pick" role="radiogroup" aria-label="Score at 90:00">
+          <span class="score-label">Score at 90:00</span>
+          <button type="button" role="radio" data-score="lose" aria-checked="true">Home losing 0–1</button>
+          <button type="button" role="radio" data-score="lead" aria-checked="false">Home leading 1–0</button>
+        </div>
+        <div class="pitch-pick">
+          <svg class="pitch-lines" viewBox="0 0 1000 560" preserveAspectRatio="none" aria-hidden="true">
+            <rect x="20" y="20" width="960" height="520" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="4"/>
+            <line x1="500" y1="20" x2="500" y2="540" stroke="rgba(255,255,255,.55)" stroke-width="4"/>
+            <circle cx="500" cy="280" r="80" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="4"/>
+            <rect x="20" y="150" width="140" height="260" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="4"/>
+            <rect x="840" y="150" width="140" height="260" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="4"/>
+          </svg>
+          <div class="side side-home">
+            <p class="side-label" id="homeLabel">Home</p>
+            <div class="wheel wheel-club" id="wHome"></div>
+          </div>
+          <div class="versus" aria-hidden="true">v</div>
+          <div class="side side-away">
+            <p class="side-label" id="awayLabel">Away</p>
+            <div class="wheel wheel-club" id="wAway"></div>
+          </div>
+        </div>
+        <p class="warn" id="sameWarn" hidden>A club cannot play itself. Pick a different away side.</p>
+      </div>
+
+      <div class="step" data-step="3" hidden>
+        <h2 class="step-title">Pick the referee</h2>
+        <p class="step-help">Four types of referee from the data, from least to most experienced. Does experience change the bias?</p>
+        <div class="refs" id="refs" role="radiogroup" aria-label="Referee"></div>
+      </div>
+
+      <div class="step" data-step="4" hidden>
+        <h2 class="step-title">Pick the crowd</h2>
+        <p class="step-help">During COVID-19, many matches were played with no fans at all. In normal times, some grounds hold 15,000 and others 80,000.</p>
+        <div class="crowd-pick">
+          <svg viewBox="0 0 320 170" aria-hidden="true" id="crowdSVG"></svg>
+          <div class="crowd-control">
+            <label for="crowdRange" class="crowd-value" id="crowdValue">30,000 fans</label>
+            <input type="range" id="crowdRange" min="0" max="100000" step="1000" value="30000">
+            <div class="crowd-ticks" aria-hidden="true"><span>Empty</span><span>50,000</span><span>100,000</span></div>
+            <p class="crowd-note" id="crowdNote"></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="step" data-step="5" hidden>
+        <h2 class="step-title" id="kickTitle">Ready for stoppage time</h2>
+        <p class="step-help" id="kickSummary"></p>
+        <div class="live-pitch">
+          <svg viewBox="-44 0 1088 560" id="livePitch" aria-hidden="true">
+            <rect x="-44" y="0" width="1088" height="560" fill="#1C5233"/>
+            <rect x="0" y="0" width="1000" height="560" fill="#24693F"/>
+            <g fill="rgba(255,255,255,.04)"><rect x="0" width="125" height="560"/><rect x="250" width="125" height="560"/><rect x="500" width="125" height="560"/><rect x="750" width="125" height="560"/></g>
+            <g fill="none" stroke="rgba(255,255,255,.7)" stroke-width="4">
+              <rect x="20" y="20" width="960" height="520"/><line x1="500" y1="20" x2="500" y2="540"/><circle cx="500" cy="280" r="80"/>
+              <rect x="20" y="150" width="140" height="260"/><rect x="840" y="150" width="140" height="260"/>
+              <rect x="20" y="220" width="50" height="120"/><rect x="930" y="220" width="50" height="120"/>
+            </g>
+            <g class="goal-frame" id="netL"><rect x="-16" y="240" width="36" height="80" fill="rgba(255,255,255,.12)"/><g stroke="rgba(255,255,255,.45)" stroke-width="1.5"><line x1="-16" y1="250" x2="20" y2="250"/><line x1="-16" y1="260" x2="20" y2="260"/><line x1="-16" y1="270" x2="20" y2="270"/><line x1="-16" y1="280" x2="20" y2="280"/><line x1="-16" y1="290" x2="20" y2="290"/><line x1="-16" y1="300" x2="20" y2="300"/><line x1="-16" y1="310" x2="20" y2="310"/><line x1="-16" y1="240" x2="-16" y2="320"/><line x1="-8" y1="240" x2="-8" y2="320"/><line x1="0" y1="240" x2="0" y2="320"/><line x1="8" y1="240" x2="8" y2="320"/><line x1="16" y1="240" x2="16" y2="320"/></g><path d="M20 240H-16V320H20" fill="none" stroke="#fff" stroke-width="5"/></g>
+            <g class="goal-frame" id="net"><rect x="980" y="240" width="36" height="80" fill="rgba(255,255,255,.12)"/><g stroke="rgba(255,255,255,.45)" stroke-width="1.5"><line x1="980" y1="250" x2="1016" y2="250"/><line x1="980" y1="260" x2="1016" y2="260"/><line x1="980" y1="270" x2="1016" y2="270"/><line x1="980" y1="280" x2="1016" y2="280"/><line x1="980" y1="290" x2="1016" y2="290"/><line x1="980" y1="300" x2="1016" y2="300"/><line x1="980" y1="310" x2="1016" y2="310"/><line x1="980" y1="240" x2="980" y2="320"/><line x1="988" y1="240" x2="988" y2="320"/><line x1="996" y1="240" x2="996" y2="320"/><line x1="1004" y1="240" x2="1004" y2="320"/><line x1="1012" y1="240" x2="1012" y2="320"/></g><path d="M980 240H1016V320H980" fill="none" stroke="#fff" stroke-width="5"/></g>
+            <g id="ball" transform="translate(500 280)"><circle r="11" fill="#fff" stroke="#18211C" stroke-width="3"/><circle r="3.5" fill="#18211C"/></g>
+            <text id="goalText" x="500" y="300" text-anchor="middle" class="goal-text" opacity="0">GOAL</text>
+          </svg>
+          <p class="attack-note" id="attackNote">The home side attacks to the right.</p>
+        </div>
+        <button type="button" class="play" id="play">Play stoppage time</button>
+      </div>
+
+      <div class="stage-nav">
+        <button type="button" class="nav-btn" id="back">Back</button>
+        <button type="button" class="nav-btn next" id="next">Next</button>
+      </div>
+    </section>
+
+    <section class="result" id="result" hidden aria-live="polite">
+      <p class="result-headline" id="resultHeadline"></p>
+      <dl class="result-stats">
+        <div><dt>Stoppage time</dt><dd id="rStoppage"></dd></div>
+        <div><dt id="rBiasLabel">Extra for losing at home</dt><dd class="bias" id="rBias"></dd></div>
+        <div><dt>Chance to equalize</dt><dd id="rEq"></dd></div>
+        <div><dt>Chance to win</dt><dd id="rWin"></dd></div>
+      </dl>
+      <div class="meter" aria-hidden="true">
+        <div class="meter-base" id="meterBase"></div>
+        <div class="meter-bias" id="meterBias"></div>
+      </div>
+      <p class="meter-key" aria-hidden="true"><span class="key key-base"></span>Chance to equalize with normal stoppage time <span class="key key-bias"></span>Added by the referee's extra time</p>
+      <p class="result-note" id="resultNote"></p>
+      <table class="breakdown" id="breakdown"><caption>Where the extra seconds come from</caption><tbody></tbody></table>
+      <div class="result-actions">
+        <button type="button" class="nav-btn" id="again">Play again</button>
+        <button type="button" class="nav-btn" id="newMatch">Pick another match</button>
+      </div>
+      <p class="result-small">The numbers are averages predicted from 6,661 real league matches; the goal itself is a dice roll with that probability. The data only contains domestic league matches, so Champions League games cannot be played here. Club badges are drawn for this site and are not official crests. The <a href="#results">Results</a> tab shows where the numbers come from.</p>
+    </section>
+  </div>
+</header>
+</div>
+
+<div class="page" id="page-results" hidden>
+<main>
+  <section class="block page-intro">
+    <h1 class="page-title">Results in detail</h1>
+    <p>How the extra time changes with the strength of the home team, the league and the crowd, and the regression tables behind every number on this site. Exam-style questions follow at the end of the page.</p>
+  </section>
+
+  <section class="block" aria-labelledby="chart-h">
+    <h2 id="chart-h">The better the home team, the more time it gets</h2>
+    <p>Each bar shows how many extra seconds referees add when the home team is losing rather than winning, after removing what substitutions, cards, fouls and other stoppages explain. Teams are grouped by where they finished in the league table. Use the buttons to look at one league, or only at matches with or without fans.</p>
+
+    <div class="controls" id="chartControls">
+      <div class="control-group">
+        <span class="control-label" id="lgLabel">League</span>
+        <div class="seg" role="group" aria-labelledby="lgLabel" id="lgButtons"></div>
+      </div>
+      <div class="control-group">
+        <span class="control-label" id="crLabel">Matches</span>
+        <div class="seg" role="group" aria-labelledby="crLabel" id="crButtons"></div>
+      </div>
+    </div>
+    <figure class="chart-wrap">
+      <svg id="chart" role="img" aria-labelledby="chartTitle chartDesc"></svg>
+      <figcaption>
+        <span id="chartTitle" class="sr-only">Extra stoppage seconds for losing home teams by league position</span>
+        <span id="chartDesc">Bars: average extra seconds. Thin lines: 95% confidence interval, the range the true value very likely falls in. Groups with fewer than 15 matches in either situation are left out.</span>
+      </figcaption>
+    </figure>
+    <p class="chart-note" id="chartNote"></p>
+  </section>
+
+  <section class="block" aria-labelledby="table-h">
+    <h2 id="table-h">The numbers behind the story</h2>
+    <p>These are the main regression results. Each row is one estimate in seconds of stoppage time, with its standard error (how precise it is) in brackets. Stars mean the estimate is clearly different from zero. Pick a question to see the matching results.</p>
+    <div class="tabs" role="tablist" aria-label="Regression results" id="tableTabs"></div>
+    <div class="table-wrap">
+      <table id="resTable">
+        <caption id="tableCaption"></caption>
+        <thead><tr><th scope="col">Estimate</th><th scope="col">Seconds</th><th scope="col">What it means</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="table-note" id="tableNote"></p>
+  </section>
+
+  <section class="block" id="quiz" aria-labelledby="quiz-h">
+    <h2 id="quiz-h">Test yourself</h2>
+    <p>Three exam-style questions that follow from the paper and the charts above, from easier to harder. Try to answer before opening the solution.</p>
+    <ol class="quiz">
+      <li>
+        <p class="q-level">Easier, from the game</p>
+        <p class="q">The game's model says the extra time for a losing home team in the Premier League (established domestic referee, average crowd) is <em>9.21 − 0.50 × (home position − 10.5) + 0.87 × (away position − 10.5)</em> seconds. Compute it for Liverpool (3rd) at home to Sheffield United (20th), and for the reverse fixture. What does the comparison tell you?</p>
+        <details><summary>Show solution</summary>
+          <p>Liverpool at home: 9.21 − 0.50 × (3 − 10.5) + 0.87 × (20 − 10.5) = 9.21 + 3.75 + 8.27 ≈ <strong>+21 seconds</strong>.</p>
+          <p>Sheffield United at home: 9.21 − 0.50 × (20 − 10.5) + 0.87 × (3 − 10.5) = 9.21 − 4.75 − 6.53 ≈ <strong>−2 seconds</strong>, so essentially no extra time.</p>
+          <p>The bias is not the same for everyone. A strong home side against a weak visitor gets the most help; a weak home side against a strong visitor gets none. This matches the paper's finding that the favoritism is concentrated on powerful home clubs.</p>
+        </details>
+      </li>
+      <li>
+        <p class="q-level">Harder</p>
+        <p class="q">The interaction <em>Home lose × Closed stadium</em> is −0.99 with a standard error of 5.08. The authors conclude that the crowd is not the main driver of the bias. Can we conclude that crowds have <em>no</em> effect? What must hold for the COVID comparison to isolate the effect of the crowd?</p>
+        <details><summary>Show solution</summary>
+          <p>No. The estimate is not significant, but the 95% confidence interval is roughly −11 to +9 seconds. A crowd effect of several seconds cannot be ruled out; what we can rule out is that the crowd explains most of the 13 seconds.</p>
+          <p>The comparison isolates the crowd only if nothing else that affects the home bias changed at the same time as the closures. But COVID also changed the game: five substitutions instead of three, drinks breaks, compressed schedules and tired players. The authors partly address this by letting every control variable have a different effect in closed-stadium matches, but anything unmeasured that changed with COVID and affects how referees treat losing home teams would still bias the interaction.</p>
+        </details>
+      </li>
+      <li>
+        <p class="q-level">Hardest</p>
+        <p class="q">In the game, the chance to equalize rises steeply with stoppage time: about 2% when stoppage is under 3 minutes and 18% when it is over 6 minutes. Can we read this as the causal effect of extra time on equalizing? Name the econometric problem, its likely direction, and a better regressor.</p>
+        <details><summary>Show solution</summary>
+          <p>No. Goals scored during stoppage time cause more stoppage time themselves (the celebration, the restart, sometimes a VAR check), so causality runs both ways. This is simultaneity, or reverse causality: matches with a late equalizer have longer stoppage partly <em>because</em> of the equalizer.</p>
+          <p>The slope is therefore biased upward and overstates how much an extra minute helps. A better regressor is the stoppage time <em>announced</em> on the fourth official's board at 90:00, which is fixed before any stoppage-time goal can happen. The same issue affects the paper's outcome variable, which is why the authors control for goals scored in stoppage time.</p>
+        </details>
+      </li>
+    </ol>
+  </section>
+</main>
+
+</div>
+
+<div class="page" id="page-sources" hidden>
+<main>
+  <section class="block page-intro">
+    <h1 class="page-title">Sources</h1>
+    <p>Everything you need to check our work: the original paper, the authors' data and code, and our own replication.</p>
+  </section>
+  <section class="block">
+    <ul class="sources">
+      <li>
+        <h2>The paper</h2>
+        <p>Békés, G., Borza, E. &amp; Fleck, M. (2024). Favoritism under multiple sources of social pressure. <em>Economic Inquiry</em>, 62(4), 1748–1769.</p>
+        <a class="src-link" href="https://doi.org/10.1111/ecin.13245">Read the paper (doi.org/10.1111/ecin.13245)</a>
+      </li>
+      <li>
+        <h2>The authors' replication package</h2>
+        <p>The match data and the authors' original code, published on openICPSR. All numbers on this site are computed from this data.</p>
+        <a class="src-link" href="https://www.openicpsr.org/openicpsr/project/195463/version/V5.3/view">Open the replication package on openICPSR</a>
+      </li>
+      <li>
+        <h2>Our replication and this website</h2>
+        <p>Our Stata replication of the paper's main results, our replication report, and the code that builds this site: the data script in <code>website_code/</code> and the site itself in <code>docs/</code>.</p>
+        <a class="src-link" href="https://github.com/vaibhavtokyo-alt/ps3-replication">Open our GitHub repository</a>
+      </li>
+    </ul>
+    <p class="note-small">The game uses our own extension of the paper's regression (team positions, league, referee type and crowd size). The paper's own estimates are marked as such in the tables on the Results tab.</p>
+  </section>
+</main>
+</div>
+
+<footer class="foot">
+  <p>Made by Team Fergie Time, a student group in Empirical Methods (HS26) at the University of Zurich.</p>
+</footer>
+
+<script src="data/site_data.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
